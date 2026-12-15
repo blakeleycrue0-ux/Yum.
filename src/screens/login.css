@@ -1,0 +1,41 @@
+.login {
+  display: flex; flex-direction: column;
+  padding-top: calc(var(--sat) + 26px);
+  overflow: hidden;
+}
+.login__body { display: flex; flex-direction: column; gap: 16px; padding-top: clamp(28px, 6vh, 64px); }
+.login__form { display: flex; flex-direction: column; gap: 2px; margin-top: clamp(14px, 3vh, 30px); }
+.login__form .btn { margin-top: 10px; }
+.login__err { font-size: 14px; font-weight: 500; padding-top: 4px; }
+.login__switch { text-align: center; font-size: 15px; color: var(--ink-2); margin-top: 6px; }
+.login__switch-text { animation: fade-in 0.5s ease both; }
+.login__note { text-align: center; font-size: 12px; margin-top: 2px; }
+
+/* Ilustración inferior: a sangre, sin contenedor, empujada al fondo. */
+.login__art {
+  margin: auto calc(var(--gutter) * -1) 0;
+  padding-top: 20px;
+  max-height: 46vh;
+  transition: max-height 0.4s var(--ease-out), opacity 0.25s ease, transform 0.4s var(--ease-out);
+}
+.login__art-img { width: 112%; max-width: none; margin-left: -6%; height: auto; }
+/* En pantallas muy bajas, algo más pequeña */
+@media (max-height: 740px) { .login__art-img { width: 96%; margin-left: 2%; } }
+@media (max-height: 640px) { .login__art-img { width: 80%; margin-left: 10%; } }
+/* Con el teclado abierto se retira para no tapar el formulario */
+:root[data-keyboard='open'] .login__art { max-height: 0; opacity: 0; transform: translateY(24px); overflow: hidden; padding: 0; }
+@media (max-height: 460px) { .login__art { display: none; } }
+.login { padding-bottom: 0; }
+
+/* iPhone SE y pantallas bajas: compactar para que la ilustración siga asomando */
+@media (max-height: 720px) {
+  .login { padding-top: calc(var(--sat) + 18px); }
+  .login__body { padding-top: 18px; gap: 10px; }
+  .login .display { font-size: 46px; }
+  .login__form { margin-top: 4px; }
+  .login .field__input { height: 44px; }
+  .login .field__msg { min-height: 14px; padding-top: 2px; }
+  .login__note { display: none; }
+  .login__art { padding-top: 6px; }
+  .login .btn { min-height: 52px; }
+}

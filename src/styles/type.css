@@ -1,0 +1,26 @@
+/* Sistema tipográfico: Instrument Serif = voz editorial · Manrope = función */
+.display {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(52px, 15.4vw, 78px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.display--xl { font-size: clamp(64px, 20vw, 104px); line-height: 0.9; letter-spacing: -0.025em; }
+.title {
+  font-family: var(--serif);
+  font-size: clamp(40px, 11.5vw, 56px);
+  line-height: 0.98;
+  letter-spacing: -0.018em;
+  font-weight: 400;
+  text-wrap: balance;
+}
+.display em, .title em, .serif em, em.serif { font-style: italic; }
+.serif { font-family: var(--serif); font-weight: 400; }
+
+.lede { font-size: 17px; line-height: 1.45; color: var(--fg-2); font-weight: 400; max-width: 30ch; text-wrap: pretty; }
+.small { font-size: 14px; line-height: 1.4; color: var(--fg-2); }
+.eyebrow {
+  font-size: 12px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--fg-2);
+}

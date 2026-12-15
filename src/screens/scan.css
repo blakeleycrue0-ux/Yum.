@@ -1,0 +1,51 @@
+/* Cámara: protagonista absoluta. Sin filtros sobre la imagen real. */
+.cam { position: fixed; inset: 0; background: var(--ink); color: var(--cream); overflow: hidden; }
+.cam__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+.cam__video.is-live { opacity: 1; }
+.cam__flash { position: absolute; inset: 0; background: var(--cream); animation: flash .35s ease-out forwards; pointer-events: none; }
+@keyframes flash { from { opacity: .85; } to { opacity: 0; } }
+
+.cam__top { position: absolute; top: 0; left: 0; right: 0; padding: calc(var(--sat) + 14px) max(18px, var(--sal)) 0; display: flex; justify-content: space-between; }
+.cam__pill {
+  height: 40px; padding: 0 18px; border-radius: 999px; font-size: 15px; font-weight: 600; color: var(--cream);
+  background: rgba(23, 23, 23, .5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  transition: transform .18s var(--ease-out), background-color .2s;
+}
+.cam__pill:active { transform: scale(.94); }
+.cam__hint {
+  position: absolute; left: 50%; top: calc(var(--sat) + 70px); translate: -50% 0; width: max-content; max-width: calc(100% - 48px);
+  padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; text-align: center; color: var(--cream);
+  background: rgba(23, 23, 23, .5); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.cam__bottom { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 max(22px, var(--sal)) calc(var(--sab) + 26px); display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+.cam__bottom .cam__pill { justify-self: start; }
+.cam__shutter { width: 78px; height: 78px; border-radius: 50%; display: grid; place-items: center; box-shadow: 0 0 0 3px var(--cream); transition: transform .2s var(--ease-out), opacity .3s; }
+.cam__shutter i { width: 62px; height: 62px; border-radius: 50%; background: var(--cream); transition: transform .2s var(--ease-out); }
+.cam__shutter:active:not(:disabled) i { transform: scale(.86); }
+.cam__shutter:disabled { opacity: .35; }
+
+/* Permiso denegado / sin cámara */
+.cam-blocked { display: flex; flex-direction: column; padding-top: calc(var(--sat) + 14px); padding-bottom: calc(var(--sab) + 24px); }
+.cam-blocked__body { margin: auto 0; display: flex; flex-direction: column; gap: 18px; }
+.cam-blocked__actions { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+
+/* Revisión */
+.rev { display: flex; flex-direction: column; padding-top: calc(var(--sat) + 14px); }
+.rev__head { display: flex; flex-direction: column; gap: 16px; padding-top: 10px; }
+.rev__photo { width: 76px; height: 76px; border-radius: 14px; overflow: hidden; background: var(--line); }
+.rev__photo img { width: 100%; height: 100%; object-fit: cover; }
+.rev__demo { padding: 10px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--line); max-width: 38ch; }
+.rev__demo b { color: var(--blue); font-weight: 700; }
+.rev__list { padding: 22px 0 24px; }
+.rev__loading { padding: 20px 0; animation: pulse 1.4s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.ing { display: grid; grid-template-rows: 1fr; border-top: 1px solid var(--line); opacity: 0; animation: fade-up .6s var(--ease-out) forwards; animation-delay: calc(var(--k) * 55ms); transition: grid-template-rows .3s var(--ease-out), opacity .25s ease; }
+.ing.is-leaving { grid-template-rows: 0fr; opacity: 0 !important; border-top-color: transparent; }
+.ing__in { overflow: hidden; display: flex; align-items: center; gap: 12px; }
+.ing input { flex: 1; min-width: 0; height: 58px; border: 0; background: transparent; font-family: var(--serif); font-size: 30px; letter-spacing: -.01em; }
+.ing__rm { color: var(--ink-2); font-weight: 500; font-size: 14px; }
+.rev__add { display: flex; align-items: center; gap: 12px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.rev__add input { flex: 1; min-width: 0; height: 58px; border: 0; background: transparent; font-size: 18px; font-weight: 500; }
+.rev__add input::placeholder { color: #b9b7ae; font-weight: 400; }
+.rev__foot { position: sticky; bottom: 0; margin: auto calc(var(--gutter) * -1) 0; padding: 14px var(--gutter) calc(var(--sab) + 14px); background: var(--page-bg); border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; }
+.rev__saved { text-align: center; animation: fade-up .5s var(--ease-out) both; }

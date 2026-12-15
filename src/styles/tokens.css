@@ -1,0 +1,45 @@
+:root {
+  /* Paleta (azul medido sobre las ilustraciones originales) */
+  --blue: #0342ea;
+  --blue-deep: #0233b8;
+  --cream: #faf7ef;
+  --white: #ffffff;
+  --ink: #171717;
+  --ink-2: #777771;
+  --line: #dedcd5;
+
+  /* Colores contextuales: cada pantalla puede invertirlos (data-tone="blue") */
+  --fg: var(--ink);
+  --fg-2: var(--ink-2);
+  --fg-line: var(--line);
+  --accent: var(--blue);
+
+  /* Fondo vivo de la página: lo cambia theme.ts para que html/body/Safari coincidan */
+  --page-bg: var(--cream);
+
+  /* Zonas seguras iOS */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+
+  /* Altura visible real (la ajusta viewport.ts con visualViewport; 100dvh como base) */
+  --app-h: 100vh;
+  --app-h: 100dvh;
+
+  --gutter: max(24px, var(--sal), var(--sar));
+  --col: 520px;
+
+  --serif: 'Instrument Serif', 'Times New Roman', serif;
+  --sans: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+[data-tone='blue'] {
+  --fg: var(--cream);
+  --fg-2: rgba(250, 247, 239, 0.72);
+  --fg-line: rgba(250, 247, 239, 0.28);
+  --accent: var(--cream);
+}

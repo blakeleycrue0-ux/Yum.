@@ -1,0 +1,64 @@
+.home { position: relative; }
+.home__shell .screen { min-height: 0; }
+.home__shell {
+  height: var(--app-h); display: flex; flex-direction: column; overflow: hidden;
+}
+.home__top {
+  flex: none; min-height: 0; display: flex; align-items: center; justify-content: space-between;
+  padding-top: calc(var(--sat) + 16px); padding-bottom: 6px;
+  animation: fade-in .8s ease both;
+}
+.home__menu-btn { font-weight: 600; margin-right: -4px; padding-inline: 4px; }
+
+.home__main { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; scrollbar-width: none; }
+.home__main::-webkit-scrollbar { display: none; }
+.home__hero { margin: auto 0; padding: 20px 0 28px; display: flex; flex-direction: column; gap: 18px; }
+.home__hero .eyebrow { color: var(--blue); }
+
+.home__actions { margin-top: clamp(18px, 4vh, 40px); border-top: 1px solid var(--line); }
+.home__actions li { border-bottom: 1px solid var(--line); }
+.row { width: 100%; display: flex; align-items: center; gap: 18px; text-align: left; padding: 14px 0; transition: opacity .2s ease, transform .2s var(--ease-out); }
+.row:active { opacity: .55; transform: translateX(3px); }
+.row__art { flex: none; width: 52px; height: 56px; display: flex; align-items: center; justify-content: center; }
+.row__art img { height: 56px; width: auto; max-width: 52px; object-fit: contain; }
+.row__text { display: flex; flex-direction: column; gap: 3px; }
+.row__label { font-size: 30px; line-height: 1; letter-spacing: -0.01em; }
+
+.thread { margin-top: auto; display: flex; flex-direction: column; gap: 18px; padding: 20px 0; }
+.msg { animation: fade-up .5s var(--ease-out) both; max-width: 88%; }
+.msg--me { align-self: flex-end; font-family: var(--serif); font-size: 30px; line-height: 1.05; color: var(--blue); text-align: right; }
+.msg--yum { font-size: 16px; color: var(--ink-2); max-width: 32ch; }
+
+.composer { flex: none; padding-top: 8px; padding-bottom: calc(var(--sab) + 14px); }
+.composer__box {
+  display: flex; align-items: center; gap: 8px; min-height: 58px; padding: 6px 6px 6px 22px;
+  background: var(--white); border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line);
+  transition: box-shadow .3s ease;
+}
+.composer__box:focus-within { box-shadow: inset 0 0 0 1.5px var(--blue); }
+.composer input { flex: 1; min-width: 0; height: 46px; border: 0; background: transparent; font-size: 17px; font-weight: 500; }
+.composer input::placeholder { color: #a9a79e; font-weight: 400; }
+.composer__send {
+  height: 46px; padding: 0 20px; border-radius: 999px; background: var(--blue); color: var(--cream);
+  font-weight: 600; font-size: 15px;
+  opacity: 0; transform: scale(.85); transform-origin: right; pointer-events: none;
+  transition: opacity .25s ease, transform .35s var(--ease-out);
+}
+.composer__send.is-ready { opacity: 1; transform: none; pointer-events: auto; }
+.composer__send:active { transform: scale(.95); }
+
+/* ───── Panel de menú ───── */
+.menu { position: fixed; inset: 0; z-index: 50; background: var(--blue); color: var(--cream); overflow: hidden; visibility: hidden;
+  transform: translateY(-100%); transition: transform .6s var(--ease-out), visibility 0s linear .6s; }
+.menu.is-open { visibility: visible; transform: none; transition-delay: 0s; }
+.menu__inner { height: var(--app-h); display: flex; flex-direction: column; padding-top: calc(var(--sat) + 16px); padding-bottom: calc(var(--sab) + 22px); position: relative; }
+.menu__top { display: flex; align-items: center; justify-content: space-between; }
+.menu nav { margin-top: clamp(24px, 7vh, 64px); }
+.menu__list li { display: flex; align-items: baseline; justify-content: space-between; border-bottom: 1px solid var(--fg-line); padding: 14px 0 12px;
+  opacity: 0; transform: translateY(16px); transition: opacity .5s ease, transform .6s var(--ease-out); }
+.menu.is-open .menu__list li { opacity: 1; transform: none; transition-delay: calc(.22s + var(--i) * 70ms); }
+.menu__item { font-size: clamp(38px, 11vw, 52px); line-height: 1; letter-spacing: -.015em; }
+.menu__soon { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
+.menu__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: relative; z-index: 1; }
+.menu__art { position: absolute; width: 46%; right: -8%; bottom: 14%; rotate: -10deg; pointer-events: none; opacity: .0; transition: opacity .8s ease .35s; }
+.menu.is-open .menu__art { opacity: 1; }
