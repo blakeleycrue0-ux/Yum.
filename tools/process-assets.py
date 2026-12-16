@@ -34,7 +34,7 @@ FILES = {
     "7629694a": ("knife", 1100),
 }
 
-INVERT = {"tomato", "garlic", "cheese", "bag", "skillet", "artichoke"}
+INVERT = {"fridge", "tomato", "garlic", "cheese", "bag", "skillet", "artichoke"}
 
 def find(prefix):
     return next(SRC.glob(prefix + "*"))
@@ -69,8 +69,15 @@ def save(img, name, maxdim, fmt="webp"):
     print(f"{path.name:22s} {img.size}  {path.stat().st_size//1024} KB")
     return img
 
-for key, (name, maxdim) in FILES.items():
-    im = Image.open(find(key)).convert("RGBA")
+# Ilustraciones entregadas después, guardadas en design-source/
+SOURCES = pathlib.Path(__file__).resolve().parent.parent / "design-source"
+EXTRA = {"fridge-open.webp": ("fridge", 1400)}
+
+import os
+jobs = ([] if os.environ.get("ONLY_EXTRA") else [(find(k), n, m) for k, (n, m) in FILES.items()]) + [(SOURCES / f, n, m) for f, (n, m) in EXTRA.items()]
+
+for path, name, maxdim in jobs:
+    im = Image.open(path).convert("RGBA")
     arr = np.array(im).astype(float)
     rgb, a = arr[..., :3], arr[..., 3]
     # recorte por alfa visible

@@ -46,7 +46,7 @@
 .ob__art .a-garlic { width: min(32%, 150px); left: 9%; bottom: 3%; rotate: 8deg; }
 
 /* 4 · fridge */
-.ob__art .a-bag { height: 96%; width: auto; left: 50%; bottom: 1%; translate: -50% 0; }
+.ob__art .a-fridge { height: 100%; width: auto; left: 50%; bottom: 0; translate: -50% 0; }
 
 /* ───── 5 · Preferencias ───── */
 .ob--4 .ob__stage { padding-bottom: 8px; }

@@ -134,7 +134,7 @@ function FridgeStep({ onNext }: { onNext: () => void }) {
         <p className="lede fade-up" style={d(0.7)}>Haz una foto a tu nevera y descubre qué puedes preparar hoy.</p>
       </div>
       <div className="ob__art ob__art--fridge" aria-hidden="true">
-        <Art asset={art.bag} className="a-bag" delay={0.55} />
+        <Art asset={art.fridge} className="a-fridge" delay={0.55} />
       </div>
       <Button className="fade-up" style={d(0.9)} onClick={onNext}>Siguiente</Button>
     </>
