@@ -85,8 +85,11 @@ function ImportStep({ onNext }: { onNext: () => void }) {
         <p className="ob__sources fade-up serif" style={d(0.85)}>TikTok <i>/</i> Instagram <i>/</i> YouTube</p>
       </div>
       <div className="ob__art ob__art--import" aria-hidden="true">
-        <Art asset={art.skillet} className="a-skillet" delay={0.55} />
-        <Art asset={art.knife} className="a-knife" delay={0.75} />
+        <div className="pc pc--skillet"><Art asset={art.skillet} delay={0.5} /></div>
+        <div className="pc pc--cheese"><Art asset={art.cheese} delay={0.65} /></div>
+        <div className="pc pc--tomato"><Art asset={art.tomato} delay={0.75} /></div>
+        <div className="pc pc--garlic"><Art asset={art.garlic} delay={0.85} /></div>
+        <div className="pc pc--knife"><Art asset={art.knife} delay={0.95} /></div>
       </div>
       <Button className="fade-up" style={d(0.9)} onClick={onNext}>Siguiente</Button>
     </>

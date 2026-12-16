@@ -24,7 +24,7 @@
 
 /* ───── 1 · Bienvenida ───── */
 .ob__welcome { display: flex; flex-direction: column; gap: clamp(22px, 4.5vh, 40px); padding-top: clamp(26px, 7vh, 72px); }
-.ob__dinner { margin: auto calc(var(--gutter) * -1) 0; }
+.ob__dinner { margin: auto calc(var(--gutter) * -1) clamp(-64px, -9vw, -28px); }
 .ob__dinner img { width: 100%; height: auto; }
 
 /* ───── Región de ilustración (a sangre, entre texto y botón) ───── */
@@ -34,8 +34,20 @@
 /* 2 · import — sartén y cuchillo tumbados, como sobre la encimera */
 .ob__sources { font-size: 24px; font-style: italic; color: var(--blue); margin-top: 6px; }
 .ob__sources i { font-style: normal; color: var(--ink-2); padding: 0 .15em; }
-.ob__art .a-skillet { width: min(42%, 200px); left: 64%; top: 55%; translate: -50% -50%; rotate: 90deg; }
-.ob__art .a-knife { width: min(24%, 110px); left: 21%; top: 60%; translate: -50% -50%; rotate: 64deg; }
+/* Naturaleza muerta: sartén al fondo, ingredientes y cuchillo cruzados por delante */
+/* Cada pieza se coloca por su centro; la rotación va en la imagen interior */
+.pc { position: absolute; translate: -50% -50%; }
+.ob__art .pc img { position: static; width: 100%; height: auto; transform-origin: 50% 50%; }
+.pc--skillet { width: min(54%, 240px); left: 63%; top: 58%; }
+.pc--skillet img { rotate: 90deg; }
+.pc--cheese { width: min(24%, 108px); left: 84%; top: 15%; }
+.pc--cheese img { rotate: 9deg; }
+.pc--tomato { width: min(28%, 128px); left: 47%; top: 76%; }
+.pc--tomato img { rotate: -8deg; }
+.pc--garlic { width: min(17%, 78px); left: 12%; top: 83%; }
+.pc--garlic img { rotate: -14deg; }
+.pc--knife { width: min(40%, 180px); left: 35%; top: 45%; }
+.pc--knife img { rotate: 38deg; }
 
 /* 3 · custom */
 .ob__specs { margin-top: 10px; border-top: 1px solid var(--fg-line); }

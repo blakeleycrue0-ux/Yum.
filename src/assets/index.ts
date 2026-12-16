@@ -6,6 +6,8 @@ import logoBlue from './art/logo-blue.png'
 import logoCream from './art/logo-cream.png'
 import bag from './art/bag.webp'
 import fridge from './art/fridge.webp'
+import garlic from './art/garlic.webp'
+import cheese from './art/cheese.webp'
 import garlicInv from './art/garlic-inv.webp'
 import tomato from './art/tomato.webp'
 import tomatoInv from './art/tomato-inv.webp'
@@ -23,6 +25,8 @@ export const art = {
   logoCream: a(logoCream, 1200, 448),
   bag: a(bag, 643, 900),
   fridge: a(fridge, 1042, 1400),
+  garlic: a(garlic, 620, 700),
+  cheese: a(cheese, 700, 557),
   garlicInv: a(garlicInv, 620, 700),
   tomato: a(tomato, 800, 704),
   tomatoInv: a(tomatoInv, 800, 704),

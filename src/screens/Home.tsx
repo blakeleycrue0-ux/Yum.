@@ -1,22 +1,20 @@
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react'
 import { Art } from '../components/Art'
 import { Logo } from '../components/Logo'
 import { Reveal } from '../components/Reveal'
 import { TextButton } from '../components/ui'
-import { art, type Art as ArtAsset } from '../assets'
+import { art } from '../assets'
 import { useSurface } from '../lib/theme'
 import { useGo } from '../lib/nav'
 import { store } from '../lib/store'
 import { signOut } from '../services/auth'
 import './home.css'
 
-const greeting = () => {
-  const h = new Date().getHours()
-  return h < 6 ? 'Buenas noches' : h < 13 ? 'Buenos días' : h < 21 ? 'Buenas tardes' : 'Buenas noches'
-}
 const d = (s: number) => ({ '--d': `${s}s` }) as CSSProperties
 
 type Msg = { from: 'me' | 'yum'; text: string }
+
+const PROMPTS = ['Una cena rápida']
 
 export default function Home() {
   useSurface('cream')
@@ -24,28 +22,40 @@ export default function Home() {
   const [menu, setMenu] = useState(false)
   const [text, setText] = useState('')
   const [thread, setThread] = useState<Msg[]>([])
-  const input = useRef<HTMLInputElement>(null)
+  const [typing, setTyping] = useState(false)
+  const input = useRef<HTMLTextAreaElement>(null)
   const end = useRef<HTMLDivElement>(null)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
-  useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [thread])
+  useEffect(() => () => clearTimeout(timer.current), [])
+  useEffect(() => { end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }) }, [thread, typing])
 
-  const ask = (e: FormEvent) => {
-    e.preventDefault()
-    const v = text.trim()
-    if (!v) return
-    setThread((t) => [
-      ...t,
-      { from: 'me', text: v },
-      { from: 'yum', text: 'Modo demostración: el asistente de cocina aún no está conectado. Cuando lo esté, responderá aquí.' },
-    ])
+  // El campo crece con el texto (hasta 5 líneas)
+  useEffect(() => {
+    const el = input.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${Math.min(el.scrollHeight, 132)}px`
+  }, [text])
+
+  const send = (value = text) => {
+    const v = value.trim()
+    if (!v || typing) return
+    setThread((t) => [...t, { from: 'me', text: v }])
     setText('')
+    setTyping(true)
+    // DEMO: respuesta fija. Sustituir por el asistente real.
+    timer.current = setTimeout(() => {
+      setThread((t) => [...t, { from: 'yum', text: 'Modo demostración: el asistente de cocina aún no está conectado. Cuando lo esté, te responderá aquí.' }])
+      setTyping(false)
+    }, 1100)
+  }
+  const submit = (e: FormEvent) => { e.preventDefault(); send() }
+  const onKey = (e: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send() }
   }
 
-  const actions: { label: string; hint: string; art: ArtAsset; onClick: () => void }[] = [
-    { label: 'Importar una receta', hint: 'Desde un enlace de vídeo', art: art.knife, onClick: () => go('/import') },
-    { label: 'Escanear mi nevera', hint: 'Descubre qué cocinar', art: art.bag, onClick: () => go('/scan') },
-    { label: 'Preguntar a Yum.', hint: 'Dudas, ideas, sustituciones', art: art.whisk, onClick: () => input.current?.focus() },
-  ]
+  const started = thread.length > 0
 
   return (
     <div className="home" data-tone="cream">
@@ -56,50 +66,52 @@ export default function Home() {
         </header>
 
         <main className="home__main screen">
-          {thread.length === 0 ? (
+          {!started ? (
             <div className="home__hero">
-              <p className="eyebrow fade-up" style={d(0.1)}>{greeting()}</p>
-              <Reveal text={'¿Qué cocinamos\n*hoy?*'} className="display" delay={0.15} />
-              <ul className="home__actions">
-                {actions.map((a, i) => (
-                  <li key={a.label} className="fade-up" style={d(0.5 + i * 0.1)}>
-                    <button type="button" className="row" onClick={a.onClick}>
-                      <span className="row__art" aria-hidden="true"><Art asset={a.art} reveal={false} /></span>
-                      <span className="row__text">
-                        <span className="serif row__label">{a.label}</span>
-                        <span className="small">{a.hint}</span>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+              <Reveal text={'¿Qué cocinamos\n*hoy?*'} className="display" delay={0.1} />
             </div>
           ) : (
             <div className="thread" aria-live="polite">
               {thread.map((m, i) => (
-                <p key={i} className={`msg msg--${m.from}`}>{m.text}</p>
+                <div key={i} className={`msg msg--${m.from}`}>
+                  {m.from === 'yum' && <span className="msg__who serif">Yum.</span>}
+                  <p>{m.text}</p>
+                </div>
               ))}
+              {typing && <div className="msg msg--yum"><span className="msg__who serif">Yum.</span><span className="dots dots--inline" aria-label="Yum. está escribiendo"><i /><i /><i /></span></div>}
               <div ref={end} />
             </div>
           )}
         </main>
 
-        <form className="composer screen fade-up" style={d(0.8)} onSubmit={ask}>
-          <div className="composer__box">
-            <input
+        <div className="dock screen">
+          {!started && (
+            <ul className="suggest fade-up" style={d(0.55)}>
+              <li><button type="button" onClick={() => go('/import')}>Importar una receta</button></li>
+              <li><button type="button" onClick={() => go('/scan')}>Escanear mi nevera</button></li>
+              {PROMPTS.map((p) => (
+                <li key={p}><button type="button" onClick={() => send(p)}>{p}</button></li>
+              ))}
+            </ul>
+          )}
+          <form className="composer fade-up" style={d(0.7)} onSubmit={submit}>
+            <textarea
               ref={input}
+              rows={1}
               value={text}
               onChange={(e) => setText(e.target.value)}
-              placeholder="¿Qué te apetece cocinar?"
-              aria-label="Pregunta a Yum."
+              onKeyDown={onKey}
+              placeholder="Pregunta lo que quieras"
+              aria-label="Escribe a Yum."
               enterKeyHint="send"
               autoComplete="off"
+              autoCapitalize="sentences"
             />
-            <button type="submit" className={`composer__send ${text.trim() ? 'is-ready' : ''}`} disabled={!text.trim()} tabIndex={text.trim() ? 0 : -1}>
+            <button type="submit" className={`composer__send ${text.trim() ? 'is-ready' : ''}`} disabled={!text.trim() || typing} tabIndex={text.trim() ? 0 : -1}>
               Enviar
             </button>
-          </div>
-        </form>
+          </form>
+        </div>
       </div>
 
       <MenuPanel open={menu} onClose={() => setMenu(false)} onSignOut={() => { signOut(); go('/login', { replace: true, back: true }) }} />
@@ -117,7 +129,7 @@ function MenuPanel({ open, onClose, onSignOut }: { open: boolean; onClose: () =>
     if (!open) return
     const prev = document.activeElement as HTMLElement | null
     ref.current?.querySelector<HTMLElement>('button')?.focus()
-    const esc = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    const esc = (e: globalThis.KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', esc)
     document.documentElement.style.setProperty('--page-bg', '#0342EA')
     document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.setAttribute('content', '#0342EA'))
